@@ -16,422 +16,87 @@
     --gold: #d4b87a;
     --moon: #e8d8b8;
   }
-
   * { margin: 0; padding: 0; box-sizing: border-box; }
-
   html, body {
-    background: var(--bg);
-    color: var(--text);
+    background: var(--bg); color: var(--text);
     font-family: 'Inconsolata', monospace;
-    min-height: 100vh;
-    overflow-x: hidden;
-    overflow-y: auto;
+    min-height: 100vh; overflow-x: hidden; overflow-y: auto;
     font-weight: 300;
   }
-
-  /* Rain canvas — fixed background */
-  #rainCanvas {
-    position: fixed;
-    inset: 0;
-    z-index: 0;
-    pointer-events: none;
-  }
-
-  /* Cloudy gradient overlay */
+  #rainCanvas { position: fixed; inset: 0; z-index: 0; pointer-events: none; }
   body::before {
-    content: '';
-    position: fixed;
-    inset: 0;
-    background:
-      radial-gradient(ellipse at top, rgba(40, 55, 80, 0.6) 0%, transparent 60%),
-      radial-gradient(ellipse at bottom, rgba(10, 15, 25, 0.8) 0%, transparent 70%);
-    pointer-events: none;
-    z-index: 1;
+    content: ''; position: fixed; inset: 0;
+    background: radial-gradient(ellipse at top, rgba(40, 55, 80, 0.6) 0%, transparent 60%), radial-gradient(ellipse at bottom, rgba(10, 15, 25, 0.8) 0%, transparent 70%);
+    pointer-events: none; z-index: 1;
   }
-
-  .container {
-    position: relative;
-    z-index: 2;
-    max-width: 480px;
-    margin: 0 auto;
-    padding: 40px 24px 60px;
-    min-height: 100vh;
-    display: flex;
-    flex-direction: column;
-  }
-
-  /* HEADER */
-  header {
-    text-align: center;
-    margin-bottom: 36px;
-  }
-
-  .moon {
-    width: 60px;
-    height: 60px;
-    border-radius: 50%;
-    background: radial-gradient(circle at 35% 35%, var(--moon), #a89878 80%);
-    margin: 0 auto 18px;
-    box-shadow: 0 0 40px rgba(232, 216, 184, 0.3);
-    position: relative;
-  }
-
-  .moon::after {
-    content: '';
-    position: absolute;
-    inset: 0;
-    border-radius: 50%;
-    background: radial-gradient(circle at 70% 30%, transparent 40%, rgba(0,0,0,0.4) 100%);
-  }
-
-  h1 {
-    font-family: 'Cormorant Garamond', serif;
-    font-weight: 300;
-    font-size: 2.4rem;
-    letter-spacing: 0.08em;
-    color: var(--moon);
-  }
-
-  .subtitle {
-    font-size: 0.85rem;
-    letter-spacing: 0.4em;
-    color: var(--soft);
-    text-transform: uppercase;
-    margin-top: 8px;
-  }
-
-  /* CURRENT MODE DISPLAY */
-  .mode-card {
-    background: var(--panel);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 26px 22px;
-    margin-bottom: 24px;
-    text-align: center;
-  }
-
-  .mode-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.4em;
-    color: var(--soft);
-    text-transform: uppercase;
-    margin-bottom: 10px;
-  }
-
-  .mode-name {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 2.2rem;
-    font-weight: 300;
-    color: var(--moon);
-    letter-spacing: 0.05em;
-    margin-bottom: 6px;
-  }
-
-  .mode-freq {
-    font-size: 0.95rem;
-    color: var(--accent);
-    letter-spacing: 0.15em;
-  }
-
-  .mode-desc {
-    margin-top: 14px;
-    font-size: 0.88rem;
-    color: var(--soft);
-    line-height: 1.6;
-    font-style: italic;
-  }
-
-  /* MODES GRID */
-  .modes {
-    display: grid;
-    grid-template-columns: repeat(2, 1fr);
-    gap: 10px;
-    margin-bottom: 24px;
-  }
-
-  .mode-btn {
-    background: var(--panel);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
-    border-radius: 12px;
-    padding: 18px 12px;
-    color: var(--text);
-    font-family: 'Inconsolata', monospace;
-    font-size: 0.85rem;
-    letter-spacing: 0.15em;
-    text-transform: uppercase;
-    cursor: pointer;
-    transition: all 0.3s;
-    text-align: center;
-  }
-
-  .mode-btn .icon {
-    font-size: 1.6rem;
-    display: block;
-    margin-bottom: 8px;
-    opacity: 0.8;
-  }
-
-  .mode-btn .label {
-    display: block;
-    margin-bottom: 4px;
-  }
-
-  .mode-btn .hz {
-    display: block;
-    font-size: 0.7rem;
-    color: var(--soft);
-    letter-spacing: 0.1em;
-  }
-
-  .mode-btn:hover {
-    border-color: var(--accent);
-    background: rgba(30, 45, 65, 0.6);
-  }
-
-  .mode-btn.active {
-    border-color: var(--gold);
-    background: rgba(212, 184, 122, 0.1);
-    box-shadow: 0 0 20px rgba(212, 184, 122, 0.15);
-  }
-
+  .container { position: relative; z-index: 2; max-width: 480px; margin: 0 auto; padding: 40px 24px 60px; min-height: 100vh; display: flex; flex-direction: column; }
+  header { text-align: center; margin-bottom: 36px; }
+  .moon { width: 60px; height: 60px; border-radius: 50%; background: radial-gradient(circle at 35% 35%, var(--moon), #a89878 80%); margin: 0 auto 18px; box-shadow: 0 0 40px rgba(232, 216, 184, 0.3); position: relative; }
+  .moon::after { content: ''; position: absolute; inset: 0; border-radius: 50%; background: radial-gradient(circle at 70% 30%, transparent 40%, rgba(0,0,0,0.4) 100%); }
+  h1 { font-family: 'Cormorant Garamond', serif; font-weight: 300; font-size: 2.4rem; letter-spacing: 0.08em; color: var(--moon); }
+  .subtitle { font-size: 0.85rem; letter-spacing: 0.4em; color: var(--soft); text-transform: uppercase; margin-top: 8px; }
+  .mode-card { background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 16px; padding: 26px 22px; margin-bottom: 24px; text-align: center; }
+  .mode-label { font-size: 0.75rem; letter-spacing: 0.4em; color: var(--soft); text-transform: uppercase; margin-bottom: 10px; }
+  .mode-name { font-family: 'Cormorant Garamond', serif; font-size: 2.2rem; font-weight: 300; color: var(--moon); letter-spacing: 0.05em; margin-bottom: 6px; }
+  .mode-freq { font-size: 0.95rem; color: var(--accent); letter-spacing: 0.15em; }
+  .mode-desc { margin-top: 14px; font-size: 0.88rem; color: var(--soft); line-height: 1.6; font-style: italic; }
+  .modes { display: grid; grid-template-columns: repeat(2, 1fr); gap: 10px; margin-bottom: 24px; }
+  .mode-btn { background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 12px; padding: 18px 12px; color: var(--text); font-family: 'Inconsolata', monospace; font-size: 0.85rem; letter-spacing: 0.15em; text-transform: uppercase; cursor: pointer; transition: all 0.3s; text-align: center; }
+  .mode-btn .icon { font-size: 1.6rem; display: block; margin-bottom: 8px; opacity: 0.8; }
+  .mode-btn .label { display: block; margin-bottom: 4px; }
+  .mode-btn .hz { display: block; font-size: 0.7rem; color: var(--soft); letter-spacing: 0.1em; }
+  .mode-btn:hover { border-color: var(--accent); background: rgba(30, 45, 65, 0.6); }
+  .mode-btn.active { border-color: var(--gold); background: rgba(212, 184, 122, 0.1); box-shadow: 0 0 20px rgba(212, 184, 122, 0.15); }
   .mode-btn.active .label { color: var(--gold); }
   .mode-btn.active .hz { color: var(--gold); opacity: 0.7; }
-
-  /* PLAY CONTROL */
-  .play-section {
-    background: var(--panel);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 24px 22px;
-    margin-bottom: 20px;
-  }
-
-  .play-btn {
-    width: 100%;
-    padding: 18px;
-    background: linear-gradient(135deg, rgba(138, 180, 212, 0.15), rgba(212, 184, 122, 0.15));
-    border: 1px solid var(--accent);
-    border-radius: 12px;
-    color: var(--moon);
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.3rem;
-    letter-spacing: 0.1em;
-    cursor: pointer;
-    transition: all 0.3s;
-    margin-bottom: 18px;
-  }
-
-  .play-btn:hover {
-    background: linear-gradient(135deg, rgba(138, 180, 212, 0.25), rgba(212, 184, 122, 0.25));
-  }
-
-  .play-btn.playing {
-    border-color: var(--gold);
-    color: var(--gold);
-    background: linear-gradient(135deg, rgba(212, 184, 122, 0.2), rgba(232, 216, 184, 0.15));
-  }
-
-  /* SLIDERS */
-  .slider-row {
-    margin-bottom: 14px;
-  }
-
+  .play-section { background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 16px; padding: 24px 22px; margin-bottom: 20px; }
+  .play-btn { width: 100%; padding: 18px; background: linear-gradient(135deg, rgba(138, 180, 212, 0.15), rgba(212, 184, 122, 0.15)); border: 1px solid var(--accent); border-radius: 12px; color: var(--moon); font-family: 'Cormorant Garamond', serif; font-size: 1.3rem; letter-spacing: 0.1em; cursor: pointer; transition: all 0.3s; margin-bottom: 18px; }
+  .play-btn:hover { background: linear-gradient(135deg, rgba(138, 180, 212, 0.25), rgba(212, 184, 122, 0.25)); }
+  .play-btn.playing { border-color: var(--gold); color: var(--gold); background: linear-gradient(135deg, rgba(212, 184, 122, 0.2), rgba(232, 216, 184, 0.15)); }
+  .slider-row { margin-bottom: 14px; }
   .slider-row:last-child { margin-bottom: 0; }
-
-  .slider-label {
-    display: flex;
-    justify-content: space-between;
-    font-size: 0.8rem;
-    letter-spacing: 0.15em;
-    color: var(--soft);
-    text-transform: uppercase;
-    margin-bottom: 6px;
-  }
-
-  .slider-label .val {
-    color: var(--accent);
-    letter-spacing: 0.05em;
-  }
-
-  input[type=range] {
-    width: 100%;
-    -webkit-appearance: none;
-    height: 3px;
-    background: rgba(120, 160, 200, 0.2);
-    border-radius: 2px;
-    outline: none;
-  }
-
-  input[type=range]::-webkit-slider-thumb {
-    -webkit-appearance: none;
-    width: 18px; height: 18px;
-    background: var(--moon);
-    border-radius: 50%;
-    cursor: pointer;
-    box-shadow: 0 0 8px rgba(232, 216, 184, 0.4);
-  }
-
-  input[type=range]::-moz-range-thumb {
-    width: 18px; height: 18px;
-    background: var(--moon);
-    border-radius: 50%;
-    cursor: pointer;
-    border: none;
-  }
-
-  /* TIMER */
-  .timer-section {
-    background: var(--panel);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border: 1px solid var(--border);
-    border-radius: 16px;
-    padding: 22px;
-    text-align: center;
-  }
-
-  .timer-label {
-    font-size: 0.75rem;
-    letter-spacing: 0.4em;
-    color: var(--soft);
-    text-transform: uppercase;
-    margin-bottom: 12px;
-  }
-
-  .timer-options {
-    display: flex;
-    gap: 6px;
-    margin-bottom: 12px;
-    flex-wrap: wrap;
-    justify-content: center;
-  }
-
-  .timer-opt {
-    flex: 1;
-    min-width: 60px;
-    padding: 10px 8px;
-    background: transparent;
-    border: 1px solid var(--border);
-    border-radius: 8px;
-    color: var(--text);
-    font-family: 'Inconsolata', monospace;
-    font-size: 0.85rem;
-    letter-spacing: 0.1em;
-    cursor: pointer;
-    transition: all 0.2s;
-  }
-
+  .slider-label { display: flex; justify-content: space-between; font-size: 0.8rem; letter-spacing: 0.15em; color: var(--soft); text-transform: uppercase; margin-bottom: 6px; }
+  .slider-label .val { color: var(--accent); letter-spacing: 0.05em; }
+  input[type=range] { width: 100%; -webkit-appearance: none; height: 3px; background: rgba(120, 160, 200, 0.2); border-radius: 2px; outline: none; }
+  input[type=range]::-webkit-slider-thumb { -webkit-appearance: none; width: 18px; height: 18px; background: var(--moon); border-radius: 50%; cursor: pointer; box-shadow: 0 0 8px rgba(232, 216, 184, 0.4); }
+  .timer-section { background: var(--panel); backdrop-filter: blur(10px); -webkit-backdrop-filter: blur(10px); border: 1px solid var(--border); border-radius: 16px; padding: 22px; text-align: center; }
+  .timer-label { font-size: 0.75rem; letter-spacing: 0.4em; color: var(--soft); text-transform: uppercase; margin-bottom: 12px; }
+  .timer-options { display: flex; gap: 6px; margin-bottom: 12px; flex-wrap: wrap; justify-content: center; }
+  .timer-opt { flex: 1; min-width: 60px; padding: 10px 8px; background: transparent; border: 1px solid var(--border); border-radius: 8px; color: var(--text); font-family: 'Inconsolata', monospace; font-size: 0.85rem; letter-spacing: 0.1em; cursor: pointer; transition: all 0.2s; }
   .timer-opt:hover { border-color: var(--accent); }
-
-  .timer-opt.active {
-    border-color: var(--gold);
-    color: var(--gold);
-    background: rgba(212, 184, 122, 0.08);
-  }
-
-  .timer-display {
-    font-family: 'Cormorant Garamond', serif;
-    font-size: 1.6rem;
-    color: var(--moon);
-    letter-spacing: 0.1em;
-    margin-top: 8px;
-    display: none;
-  }
-
+  .timer-opt.active { border-color: var(--gold); color: var(--gold); background: rgba(212, 184, 122, 0.08); }
+  .timer-display { font-family: 'Cormorant Garamond', serif; font-size: 1.6rem; color: var(--moon); letter-spacing: 0.1em; margin-top: 8px; display: none; }
   .timer-display.active { display: block; }
-
-  footer {
-    text-align: center;
-    margin-top: 32px;
-    font-size: 0.75rem;
-    color: rgba(106, 138, 168, 0.5);
-    letter-spacing: 0.3em;
-    font-style: italic;
-  }
+  footer { text-align: center; margin-top: 32px; font-size: 0.75rem; color: rgba(106, 138, 168, 0.5); letter-spacing: 0.3em; font-style: italic; }
 </style>
 </head>
 <body>
-
 <canvas id="rainCanvas"></canvas>
-
 <div class="container">
-
   <header>
     <div class="moon"></div>
     <h1>Rainfall</h1>
     <div class="subtitle">Sleep · Rest · Rise</div>
   </header>
-
-  <!-- CURRENT MODE -->
   <div class="mode-card">
     <div class="mode-label">Current Mode</div>
     <div class="mode-name" id="modeName">Sleep</div>
     <div class="mode-freq" id="modeFreq">2 Hz · Delta Wave</div>
     <div class="mode-desc" id="modeDesc">Deep restorative sleep. Slow brainwaves for total rest.</div>
   </div>
-
-  <!-- MODES -->
   <div class="modes">
-    <button class="mode-btn active" data-mode="sleep">
-      <span class="icon">🌙</span>
-      <span class="label">Sleep</span>
-      <span class="hz">2 Hz · Delta</span>
-    </button>
-    <button class="mode-btn" data-mode="dream">
-      <span class="icon">💤</span>
-      <span class="label">Dream</span>
-      <span class="hz">6 Hz · Theta</span>
-    </button>
-    <button class="mode-btn" data-mode="calm">
-      <span class="icon">🌧️</span>
-      <span class="label">Calm</span>
-      <span class="hz">10 Hz · Alpha</span>
-    </button>
-    <button class="mode-btn" data-mode="wake">
-      <span class="icon">☀️</span>
-      <span class="label">Wake</span>
-      <span class="hz">20 Hz · Beta</span>
-    </button>
+    <button class="mode-btn active" data-mode="sleep"><span class="icon">🌙</span><span class="label">Sleep</span><span class="hz">2 Hz · Delta</span></button>
+    <button class="mode-btn" data-mode="dream"><span class="icon">💤</span><span class="label">Dream</span><span class="hz">6 Hz · Theta</span></button>
+    <button class="mode-btn" data-mode="calm"><span class="icon">🌧️</span><span class="label">Calm</span><span class="hz">10 Hz · Alpha</span></button>
+    <button class="mode-btn" data-mode="wake"><span class="icon">☀️</span><span class="label">Wake</span><span class="hz">20 Hz · Beta</span></button>
   </div>
-
-  <!-- PLAY + MIX -->
   <div class="play-section">
     <button class="play-btn" id="playBtn">▶  Begin</button>
-
-    <div class="slider-row">
-      <div class="slider-label">
-        <span>Rain</span>
-        <span class="val" id="rainVal">70%</span>
-      </div>
-      <input type="range" id="rainVol" min="0" max="100" value="70">
-    </div>
-
-    <div class="slider-row">
-      <div class="slider-label">
-        <span>Frequency</span>
-        <span class="val" id="freqVal">25%</span>
-      </div>
-      <input type="range" id="freqVol" min="0" max="100" value="25">
-    </div>
-
-    <div class="slider-row">
-      <div class="slider-label">
-        <span>Thunder</span>
-        <span class="val" id="thunderVal">Off</span>
-      </div>
-      <input type="range" id="thunderVol" min="0" max="100" value="0">
-    </div>
-
+    <div class="slider-row"><div class="slider-label"><span>Rain</span><span class="val" id="rainVal">70%</span></div><input type="range" id="rainVol" min="0" max="100" value="70"></div>
+    <div class="slider-row"><div class="slider-label"><span>Frequency</span><span class="val" id="freqVal">25%</span></div><input type="range" id="freqVol" min="0" max="100" value="25"></div>
+    <div class="slider-row"><div class="slider-label"><span>Thunder</span><span class="val" id="thunderVal">Off</span></div><input type="range" id="thunderVol" min="0" max="100" value="0"></div>
     <button class="play-btn" id="thunderNowBtn" style="margin-top:16px; margin-bottom:0; font-size:1.05rem; padding:14px;">⚡  Thunder Now</button>
   </div>
-
-  <!-- TIMER -->
   <div class="timer-section">
     <div class="timer-label">Sleep Timer</div>
     <div class="timer-options">
@@ -443,117 +108,42 @@
     </div>
     <div class="timer-display" id="timerDisplay">--:--</div>
   </div>
-
-  <footer>headphones recommended for frequency effect</footer>
-
+  <footer>headphones recommended · plays in background</footer>
 </div>
-
 <script>
-// ========== RAIN ANIMATION ==========
 const canvas = document.getElementById('rainCanvas');
 const ctx = canvas.getContext('2d');
-
-function resize() {
-  canvas.width = window.innerWidth;
-  canvas.height = window.innerHeight;
-}
-resize();
-window.addEventListener('resize', resize);
-
-const drops = [];
-const dropCount = 180;
-
-for (let i = 0; i < dropCount; i++) {
-  drops.push({
-    x: Math.random() * canvas.width,
-    y: Math.random() * canvas.height,
-    len: 10 + Math.random() * 20,
-    speed: 8 + Math.random() * 8,
-    opacity: 0.1 + Math.random() * 0.3,
-  });
-}
-
-const splashes = [];
-
-let flashAlpha = 0;
-
+function resize() { canvas.width = window.innerWidth; canvas.height = window.innerHeight; }
+resize(); window.addEventListener('resize', resize);
+const drops = []; const dropCount = 180;
+for (let i = 0; i < dropCount; i++) { drops.push({ x: Math.random() * canvas.width, y: Math.random() * canvas.height, len: 10 + Math.random() * 20, speed: 8 + Math.random() * 8, opacity: 0.1 + Math.random() * 0.3 }); }
+const splashes = []; let flashAlpha = 0;
 function drawRain() {
-  ctx.fillStyle = 'rgba(6, 8, 13, 0.25)';
-  ctx.fillRect(0, 0, canvas.width, canvas.height);
-
-  // Flash for thunder
-  if (flashAlpha > 0) {
-    ctx.fillStyle = `rgba(200, 220, 255, ${flashAlpha})`;
-    ctx.fillRect(0, 0, canvas.width, canvas.height);
-    flashAlpha -= 0.02;
-  }
-
-  // Rain drops
-  ctx.strokeStyle = 'rgba(180, 210, 240, 0.4)';
-  ctx.lineWidth = 1;
-
+  ctx.fillStyle = 'rgba(6, 8, 13, 0.25)'; ctx.fillRect(0, 0, canvas.width, canvas.height);
+  if (flashAlpha > 0) { ctx.fillStyle = `rgba(200, 220, 255, ${flashAlpha})`; ctx.fillRect(0, 0, canvas.width, canvas.height); flashAlpha -= 0.02; }
+  ctx.strokeStyle = 'rgba(180, 210, 240, 0.4)'; ctx.lineWidth = 1;
   drops.forEach(d => {
-    ctx.globalAlpha = d.opacity;
-    ctx.beginPath();
-    ctx.moveTo(d.x, d.y);
-    ctx.lineTo(d.x - 1, d.y + d.len);
-    ctx.stroke();
-    d.y += d.speed;
-    d.x -= 1;
-
-    if (d.y > canvas.height) {
-      splashes.push({ x: d.x, y: canvas.height - 5, r: 1, life: 1 });
-      d.y = -d.len;
-      d.x = Math.random() * canvas.width + 100;
-    }
+    ctx.globalAlpha = d.opacity; ctx.beginPath(); ctx.moveTo(d.x, d.y); ctx.lineTo(d.x - 1, d.y + d.len); ctx.stroke();
+    d.y += d.speed; d.x -= 1;
+    if (d.y > canvas.height) { splashes.push({ x: d.x, y: canvas.height - 5, r: 1, life: 1 }); d.y = -d.len; d.x = Math.random() * canvas.width + 100; }
   });
-
   ctx.globalAlpha = 1;
-
-  // Splashes
   for (let i = splashes.length - 1; i >= 0; i--) {
     const s = splashes[i];
-    ctx.strokeStyle = `rgba(180, 210, 240, ${s.life * 0.4})`;
-    ctx.beginPath();
-    ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2);
-    ctx.stroke();
-    s.r += 0.5;
-    s.life -= 0.04;
+    ctx.strokeStyle = `rgba(180, 210, 240, ${s.life * 0.4})`; ctx.beginPath(); ctx.arc(s.x, s.y, s.r, 0, Math.PI * 2); ctx.stroke();
+    s.r += 0.5; s.life -= 0.04;
     if (s.life <= 0) splashes.splice(i, 1);
   }
-
   requestAnimationFrame(drawRain);
 }
 drawRain();
 
-// ========== MODE DATA ==========
 const modes = {
-  sleep: {
-    name: 'Sleep',
-    freq: '2 Hz · Delta Wave',
-    desc: 'Deep restorative sleep. Slow brainwaves for total rest.',
-    beat: 2,
-  },
-  dream: {
-    name: 'Dream',
-    freq: '6 Hz · Theta Wave',
-    desc: 'REM sleep and lucid dreaming. Meditative twilight state.',
-    beat: 6,
-  },
-  calm: {
-    name: 'Calm',
-    freq: '10 Hz · Alpha Wave',
-    desc: 'Relaxed awareness. Stress release while staying present.',
-    beat: 10,
-  },
-  wake: {
-    name: 'Wake',
-    freq: '20 Hz · Beta Wave',
-    desc: 'Alert focus. Gentle morning rise into clear thinking.',
-    beat: 20,
-  },
+  sleep: { name: 'Sleep', freq: '2 Hz · Delta Wave', desc: 'Deep restorative sleep. Slow brainwaves for total rest.', beat: 2 },
+  dream: { name: 'Dream', freq: '6 Hz · Theta Wave', desc: 'REM sleep and lucid dreaming. Meditative twilight state.', beat: 6 },
+  calm:  { name: 'Calm',  freq: '10 Hz · Alpha Wave', desc: 'Relaxed awareness. Stress release while staying present.', beat: 10 },
+  wake:  { name: 'Wake',  freq: '20 Hz · Beta Wave', desc: 'Alert focus. Gentle morning rise into clear thinking.', beat: 20 },
 };
-
 let currentMode = 'sleep';
 
 function updateMode(key) {
@@ -562,271 +152,134 @@ function updateMode(key) {
   document.getElementById('modeName').textContent = m.name;
   document.getElementById('modeFreq').textContent = m.freq;
   document.getElementById('modeDesc').textContent = m.desc;
-
   document.querySelectorAll('.mode-btn').forEach(b => b.classList.remove('active'));
   document.querySelector(`.mode-btn[data-mode="${key}"]`).classList.add('active');
-
-  // If playing, swap frequency
-  if (isPlaying) {
-    stopFreq();
-    startFreq();
-  }
+  if (isPlaying) { stopFreq(); startFreq(); setupMediaSession(); }
 }
+document.querySelectorAll('.mode-btn').forEach(btn => { btn.addEventListener('click', () => updateMode(btn.dataset.mode)); });
 
-document.querySelectorAll('.mode-btn').forEach(btn => {
-  btn.addEventListener('click', () => updateMode(btn.dataset.mode));
-});
-
-// ========== AUDIO ==========
-let audioCtx = null;
-let isPlaying = false;
-
-// Rain noise nodes
-let rainNoise = null;
-let rainGain = null;
-
-// Frequency (binaural) nodes
-let oscL = null, oscR = null;
-let gainL = null, gainR = null;
-let freqMasterGain = null;
-
-// Thunder gain
-let thunderGain = null;
+let audioCtx = null, isPlaying = false;
+let rainNoise = null, rainGain = null;
+let oscL = null, oscR = null, gainL = null, gainR = null;
 let thunderTimer = null;
+let rainVol = 0.7, freqVol = 0.25, thunderVol = 0;
+let wakeLock = null, silentAudio = null;
 
-let rainVol = 0.7;
-let freqVol = 0.25;
-let thunderVol = 0;
+function getCtx() { if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)(); return audioCtx; }
 
-function getCtx() {
-  if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
-  return audioCtx;
+async function requestWakeLock() {
+  try { if ('wakeLock' in navigator) wakeLock = await navigator.wakeLock.request('screen'); } catch (e) {}
 }
+function releaseWakeLock() { if (wakeLock) { wakeLock.release(); wakeLock = null; } }
+function startSilentAudio() {
+  if (silentAudio) return;
+  silentAudio = new Audio('data:audio/wav;base64,UklGRigAAABXQVZFZm10IBIAAAABAAEARKwAAIhYAQACABAAAABkYXRhAgAAAAEA');
+  silentAudio.loop = true; silentAudio.volume = 0.001;
+  silentAudio.play().catch(() => {});
+}
+function stopSilentAudio() { if (silentAudio) { silentAudio.pause(); silentAudio = null; } }
+function setupMediaSession() {
+  if (!('mediaSession' in navigator)) return;
+  const m = modes[currentMode];
+  try {
+    navigator.mediaSession.metadata = new MediaMetadata({
+      title: 'Rainfall — ' + m.name, artist: 'Saint Bev', album: m.freq,
+      artwork: [{ src: 'data:image/svg+xml;base64,' + btoa('<svg xmlns="http://www.w3.org/2000/svg" width="512" height="512"><rect width="512" height="512" fill="#06080d"/><circle cx="256" cy="256" r="80" fill="#e8d8b8"/></svg>'), sizes: '512x512', type: 'image/svg+xml' }]
+    });
+    navigator.mediaSession.setActionHandler('play', () => { if (!isPlaying) playBtn.click(); });
+    navigator.mediaSession.setActionHandler('pause', () => { if (isPlaying) playBtn.click(); });
+    navigator.mediaSession.playbackState = 'playing';
+  } catch (e) {}
+}
+document.addEventListener('visibilitychange', () => { if (document.visibilityState === 'visible' && isPlaying) requestWakeLock(); });
 
 function startRain() {
   const ctx = getCtx();
-  // Pink-ish noise via filtered white noise = rain
   const bufferSize = 2 * ctx.sampleRate;
   const noiseBuffer = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const output = noiseBuffer.getChannelData(0);
   let b0=0,b1=0,b2=0,b3=0,b4=0,b5=0,b6=0;
   for (let i = 0; i < bufferSize; i++) {
     const white = Math.random() * 2 - 1;
-    b0 = 0.99886 * b0 + white * 0.0555179;
-    b1 = 0.99332 * b1 + white * 0.0750759;
-    b2 = 0.96900 * b2 + white * 0.1538520;
-    b3 = 0.86650 * b3 + white * 0.3104856;
-    b4 = 0.55000 * b4 + white * 0.5329522;
-    b5 = -0.7616 * b5 - white * 0.0168980;
-    output[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362;
-    output[i] *= 0.11;
+    b0 = 0.99886 * b0 + white * 0.0555179; b1 = 0.99332 * b1 + white * 0.0750759;
+    b2 = 0.96900 * b2 + white * 0.1538520; b3 = 0.86650 * b3 + white * 0.3104856;
+    b4 = 0.55000 * b4 + white * 0.5329522; b5 = -0.7616 * b5 - white * 0.0168980;
+    output[i] = b0 + b1 + b2 + b3 + b4 + b5 + b6 + white * 0.5362; output[i] *= 0.11;
     b6 = white * 0.115926;
   }
-
-  rainNoise = ctx.createBufferSource();
-  rainNoise.buffer = noiseBuffer;
-  rainNoise.loop = true;
-
-  // Filter to make it sound more like rain
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 4000;
-
-  const filter2 = ctx.createBiquadFilter();
-  filter2.type = 'highpass';
-  filter2.frequency.value = 300;
-
-  rainGain = ctx.createGain();
-  rainGain.gain.value = rainVol * 0.8;
-
-  rainNoise.connect(filter);
-  filter.connect(filter2);
-  filter2.connect(rainGain);
-  rainGain.connect(ctx.destination);
+  rainNoise = ctx.createBufferSource(); rainNoise.buffer = noiseBuffer; rainNoise.loop = true;
+  const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 4000;
+  const filter2 = ctx.createBiquadFilter(); filter2.type = 'highpass'; filter2.frequency.value = 300;
+  rainGain = ctx.createGain(); rainGain.gain.value = rainVol * 0.8;
+  rainNoise.connect(filter); filter.connect(filter2); filter2.connect(rainGain); rainGain.connect(ctx.destination);
   rainNoise.start();
 }
-
 function startFreq() {
-  const ctx = getCtx();
-  const m = modes[currentMode];
-  const base = 200;
-
-  oscL = ctx.createOscillator();
-  oscR = ctx.createOscillator();
-  oscL.frequency.value = base;
-  oscR.frequency.value = base + m.beat;
-
+  const ctx = getCtx(); const m = modes[currentMode]; const base = 200;
+  oscL = ctx.createOscillator(); oscR = ctx.createOscillator();
+  oscL.frequency.value = base; oscR.frequency.value = base + m.beat;
   const merger = ctx.createChannelMerger(2);
-  gainL = ctx.createGain();
-  gainR = ctx.createGain();
-  gainL.gain.value = freqVol * 0.2;
-  gainR.gain.value = freqVol * 0.2;
-
-  oscL.connect(gainL);
-  gainL.connect(merger, 0, 0);
-  oscR.connect(gainR);
-  gainR.connect(merger, 0, 1);
+  gainL = ctx.createGain(); gainR = ctx.createGain();
+  gainL.gain.value = freqVol * 0.2; gainR.gain.value = freqVol * 0.2;
+  oscL.connect(gainL); gainL.connect(merger, 0, 0);
+  oscR.connect(gainR); gainR.connect(merger, 0, 1);
   merger.connect(ctx.destination);
-
-  oscL.start();
-  oscR.start();
+  oscL.start(); oscR.start();
 }
-
-function stopFreq() {
-  if (oscL) { oscL.stop(); oscL = null; }
-  if (oscR) { oscR.stop(); oscR = null; }
-}
-
+function stopFreq() { if (oscL) { oscL.stop(); oscL = null; } if (oscR) { oscR.stop(); oscR = null; } }
 function scheduleThunder() {
   if (thunderVol === 0) return;
-
-  const delay = 8000 + Math.random() * 20000; // 8-28 sec
-  thunderTimer = setTimeout(() => {
-    playThunder();
-    scheduleThunder();
-  }, delay);
+  const delay = 8000 + Math.random() * 20000;
+  thunderTimer = setTimeout(() => { playThunder(); scheduleThunder(); }, delay);
 }
-
 function playThunder() {
   if (thunderVol === 0) return;
   const ctx = getCtx();
   const bufferSize = 3 * ctx.sampleRate;
   const buf = ctx.createBuffer(1, bufferSize, ctx.sampleRate);
   const data = buf.getChannelData(0);
-  for (let i = 0; i < bufferSize; i++) {
-    const envelope = Math.exp(-i / (ctx.sampleRate * 0.8));
-    data[i] = (Math.random() * 2 - 1) * envelope;
-  }
-
-  const source = ctx.createBufferSource();
-  source.buffer = buf;
-
-  const filter = ctx.createBiquadFilter();
-  filter.type = 'lowpass';
-  filter.frequency.value = 150;
-
-  const gain = ctx.createGain();
-  gain.gain.value = thunderVol * 0.6;
-
-  source.connect(filter);
-  filter.connect(gain);
-  gain.connect(ctx.destination);
-  source.start();
-
-  // Visual flash
-  flashAlpha = 0.3 * thunderVol;
+  for (let i = 0; i < bufferSize; i++) { const envelope = Math.exp(-i / (ctx.sampleRate * 0.8)); data[i] = (Math.random() * 2 - 1) * envelope; }
+  const source = ctx.createBufferSource(); source.buffer = buf;
+  const filter = ctx.createBiquadFilter(); filter.type = 'lowpass'; filter.frequency.value = 150;
+  const gain = ctx.createGain(); gain.gain.value = thunderVol * 0.6;
+  source.connect(filter); filter.connect(gain); gain.connect(ctx.destination);
+  source.start(); flashAlpha = 0.3 * thunderVol;
 }
+function stopThunder() { if (thunderTimer) { clearTimeout(thunderTimer); thunderTimer = null; } }
 
-function stopThunder() {
-  if (thunderTimer) {
-    clearTimeout(thunderTimer);
-    thunderTimer = null;
-  }
-}
-
-// ========== PLAY BUTTON ==========
 const playBtn = document.getElementById('playBtn');
-
-playBtn.addEventListener('click', () => {
+playBtn.addEventListener('click', async () => {
+  const ctx = getCtx(); if (ctx.state === 'suspended') await ctx.resume();
   if (!isPlaying) {
-    startRain();
-    startFreq();
-    scheduleThunder();
-    isPlaying = true;
-    playBtn.textContent = '■  Stop';
-    playBtn.classList.add('playing');
+    startSilentAudio(); startRain(); startFreq(); scheduleThunder(); requestWakeLock(); setupMediaSession();
+    isPlaying = true; playBtn.textContent = '■  Stop'; playBtn.classList.add('playing');
   } else {
     if (rainNoise) { rainNoise.stop(); rainNoise = null; }
-    stopFreq();
-    stopThunder();
-    isPlaying = false;
-    playBtn.textContent = '▶  Begin';
-    playBtn.classList.remove('playing');
-    stopTimer();
+    stopFreq(); stopThunder(); stopSilentAudio(); releaseWakeLock();
+    if ('mediaSession' in navigator) navigator.mediaSession.playbackState = 'paused';
+    isPlaying = false; playBtn.textContent = '▶  Begin'; playBtn.classList.remove('playing'); stopTimer();
   }
 });
 
-// ========== VOLUME CONTROLS ==========
-document.getElementById('rainVol').addEventListener('input', e => {
-  rainVol = +e.target.value / 100;
-  document.getElementById('rainVal').textContent = e.target.value + '%';
-  if (rainGain) rainGain.gain.value = rainVol * 0.8;
-});
+document.getElementById('rainVol').addEventListener('input', e => { rainVol = +e.target.value / 100; document.getElementById('rainVal').textContent = e.target.value + '%'; if (rainGain) rainGain.gain.value = rainVol * 0.8; });
+document.getElementById('freqVol').addEventListener('input', e => { freqVol = +e.target.value / 100; document.getElementById('freqVal').textContent = e.target.value + '%'; if (gainL) gainL.gain.value = freqVol * 0.2; if (gainR) gainR.gain.value = freqVol * 0.2; });
+document.getElementById('thunderVol').addEventListener('input', e => { thunderVol = +e.target.value / 100; const v = +e.target.value; document.getElementById('thunderVal').textContent = v === 0 ? 'Off' : v + '%'; if (isPlaying) { stopThunder(); if (thunderVol > 0) scheduleThunder(); } });
+document.getElementById('thunderNowBtn').addEventListener('click', async () => { const ctx = getCtx(); if (ctx.state === 'suspended') await ctx.resume(); const originalVol = thunderVol; if (thunderVol === 0) thunderVol = 0.8; playThunder(); thunderVol = originalVol; });
 
-document.getElementById('freqVol').addEventListener('input', e => {
-  freqVol = +e.target.value / 100;
-  document.getElementById('freqVal').textContent = e.target.value + '%';
-  if (gainL) gainL.gain.value = freqVol * 0.2;
-  if (gainR) gainR.gain.value = freqVol * 0.2;
-});
-
-document.getElementById('thunderVol').addEventListener('input', e => {
-  thunderVol = +e.target.value / 100;
-  const v = +e.target.value;
-  document.getElementById('thunderVal').textContent = v === 0 ? 'Off' : v + '%';
-
-  // Restart scheduling if playing
-  if (isPlaying) {
-    stopThunder();
-    if (thunderVol > 0) scheduleThunder();
-  }
-});
-
-// Thunder Now button — triggers instantly, even if slider is at 0 or audio hasn't started
-document.getElementById('thunderNowBtn').addEventListener('click', async () => {
-  // Make sure audio context is started AND resumed (iOS requirement)
-  const ctx = getCtx();
-  if (ctx.state === 'suspended') {
-    await ctx.resume();
-  }
-  // Use slider value, or default boost if slider is at 0
-  const originalVol = thunderVol;
-  if (thunderVol === 0) thunderVol = 0.8;
-  playThunder();
-  thunderVol = originalVol;
-});
-
-// ========== TIMER ==========
-let timerInterval = null;
-let timerEnd = 0;
-
+let timerInterval = null, timerEnd = 0;
 function startTimer(minutes) {
-  stopTimer();
-  if (minutes === 0) return;
-
+  stopTimer(); if (minutes === 0) return;
   timerEnd = Date.now() + minutes * 60 * 1000;
-  const display = document.getElementById('timerDisplay');
-  display.classList.add('active');
-
+  const display = document.getElementById('timerDisplay'); display.classList.add('active');
   timerInterval = setInterval(() => {
     const remaining = Math.max(0, timerEnd - Date.now());
-    const mins = Math.floor(remaining / 60000);
-    const secs = Math.floor((remaining % 60000) / 1000);
+    const mins = Math.floor(remaining / 60000); const secs = Math.floor((remaining % 60000) / 1000);
     display.textContent = `${String(mins).padStart(2,'0')}:${String(secs).padStart(2,'0')}`;
-
-    if (remaining === 0) {
-      stopTimer();
-      // Stop everything (fade out)
-      if (isPlaying) playBtn.click();
-    }
+    if (remaining === 0) { stopTimer(); if (isPlaying) playBtn.click(); }
   }, 250);
 }
-
-function stopTimer() {
-  if (timerInterval) {
-    clearInterval(timerInterval);
-    timerInterval = null;
-  }
-  document.getElementById('timerDisplay').classList.remove('active');
-}
-
-document.querySelectorAll('.timer-opt').forEach(btn => {
-  btn.addEventListener('click', () => {
-    document.querySelectorAll('.timer-opt').forEach(b => b.classList.remove('active'));
-    btn.classList.add('active');
-    startTimer(+btn.dataset.min);
-  });
-});
+function stopTimer() { if (timerInterval) { clearInterval(timerInterval); timerInterval = null; } document.getElementById('timerDisplay').classList.remove('active'); }
+document.querySelectorAll('.timer-opt').forEach(btn => { btn.addEventListener('click', () => { document.querySelectorAll('.timer-opt').forEach(b => b.classList.remove('active')); btn.classList.add('active'); startTimer(+btn.dataset.min); }); });
 </script>
 </body>
 </html>
